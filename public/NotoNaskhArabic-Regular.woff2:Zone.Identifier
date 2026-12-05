@@ -1,0 +1,3 @@
+[ZoneTransfer]
+ZoneId=3
+HostUrl=https://eu-central.storage.cloudconvert.com/tasks/636f4997-3512-4a08-89d2-311cc2864736/NotoNaskhArabic-Regular.woff2?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=cloudconvert-production%2F20261129%2Ffra%2Fs3%2Faws4_request&X-Amz-Date=20261129T211456Z&X-Amz-Expires=86400&X-Amz-Signature=cd0e522e664a02b9dca1483a925a117a9cdecdfcf1ac2b43ce7ac258072ae082&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22NotoNaskhArabic-Regular.woff2%22&response-content-type=font%2Fwoff2&x-amz-checksum-mode=ENABLED&x-id=GetObject
