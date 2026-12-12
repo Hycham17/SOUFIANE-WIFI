@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\ConfirmsCriticalAction;
 use App\Models\Movement;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class MovementController extends Controller
 {
+    use ConfirmsCriticalAction;
+
     public function index(Request $request)
     {
         $movements = Movement::with('user:id,name')
@@ -24,5 +27,14 @@ class MovementController extends Controller
                 'action' => $request->action,
             ],
         ]);
+    }
+
+    public function clear(Request $request)
+    {
+        $this->ensureConfirmed($request);
+
+        Movement::query()->delete();
+
+        return back()->with('success', 'تم حذف جميع الحركات');
     }
 }

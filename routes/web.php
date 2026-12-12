@@ -37,8 +37,12 @@ Route::middleware('auth')->group(function () {
     Route::delete('/subscriptions/{subscription}', [SubscriptionController::class, 'destroy'])->name('subscriptions.destroy');
 
     Route::get('/movements', [MovementController::class, 'index'])->name('movements.index');
+    Route::delete('/movements', [MovementController::class, 'clear'])->name('movements.clear');
 
     Route::get('/backup', [BackupController::class, 'index'])->name('backup.index');
+    Route::post('/backup/run', [BackupController::class, 'run'])->name('backup.run');
+    Route::get('/backup/download', [BackupController::class, 'download'])->name('backup.download');
+    Route::delete('/backup', [BackupController::class, 'destroy'])->name('backup.destroy');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');

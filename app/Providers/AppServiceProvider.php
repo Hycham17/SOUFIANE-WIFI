@@ -2,7 +2,10 @@
 
 namespace App\Providers;
 
+use App\Listeners\EmailBackup;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
+use Spatie\Backup\Events\BackupWasSuccessful;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +22,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Email the backup zip off-site whenever a backup succeeds
+        Event::listen(BackupWasSuccessful::class, EmailBackup::class);
     }
 }

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { router, usePage } from "@inertiajs/react";
 import AppLayout from "../../Layouts/AppLayout";
 import Pagination from "../../Components/Pagination";
+import ConfirmCodeModal from "../../Components/ConfirmCodeModal";
 
 const pad = (n) => String(n).padStart(2, "0");
 const formatDateTime = (value) => {
@@ -24,6 +25,7 @@ const SUBJECT = {
     client: "مشترك",
     invoice: "فاتورة",
     payment: "دفعة",
+    backup: "نسخة احتياطية",
     all: "الكل",
 };
 
@@ -31,7 +33,18 @@ const Index = ({ movements }) => {
     const { filters = {} } = usePage()?.props ?? {};
     const [subject, setSubject] = useState(filters?.subject ?? "");
     const [action, setAction] = useState(filters?.action ?? "");
+    const [confirm, setConfirm] = useState(null);
     const isFirstRender = useRef(true);
+
+    const askClear = () => {
+        setConfirm({
+            title: "حذف جميع الحركات",
+            description: "سيتم حذف كل سجل الحركات نهائيًا. أدخل رمز التأكيد.",
+            url: route("movements.clear"),
+            method: "delete",
+            confirmLabel: "حذف الكل",
+        });
+    };
 
     const rows = movements?.data ?? [];
     const total = movements?.total ?? rows.length;
@@ -74,6 +87,13 @@ const Index = ({ movements }) => {
                     <option value="force_delete">حذف نهائي</option>
                     <option value="pay">دفع</option>
                 </select>
+
+                <button
+                    onClick={askClear}
+                    className="mr-auto rounded-xl bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 transition hover:bg-red-100"
+                >
+                    حذف الكل
+                </button>
             </div>
 
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -128,6 +148,17 @@ const Index = ({ movements }) => {
 
                 <Pagination links={movements?.links} />
             </div>
+
+            {confirm && (
+                <ConfirmCodeModal
+                    title={confirm.title}
+                    description={confirm.description}
+                    url={confirm.url}
+                    method={confirm.method}
+                    confirmLabel={confirm.confirmLabel}
+                    onClose={() => setConfirm(null)}
+                />
+            )}
         </div>
     );
 };

@@ -1,0 +1,112 @@
+=================================================
+  SOUFIANE WIFI - INSTALLATION ON CLIENT PC
+  (Windows 10 / 11 + Docker)
+=================================================
+
+Do STEP 1 to STEP 7 only ONE time.
+After that, use only start.bat and stop.bat every day.
+
+
+-------------------------------------------------
+STEP 1 - ENABLE WSL2
+-------------------------------------------------
+1. Open "PowerShell" as Administrator
+   (right click -> Run as administrator).
+2. Type this and press Enter:
+
+       wsl --install
+
+3. Restart the PC when it asks.
+
+(Note: this does NOT need Ubuntu. Docker installs its
+own small Linux by itself.)
+
+
+-------------------------------------------------
+STEP 2 - INSTALL DOCKER DESKTOP
+-------------------------------------------------
+1. Download Docker Desktop for Windows:
+       https://www.docker.com/products/docker-desktop/
+2. Install it (keep the "WSL2" option checked).
+3. Open Docker Desktop one time.
+4. Go to Settings -> General and turn ON:
+       "Start Docker Desktop when you log in"
+5. Wait until Docker says "Engine running" (green).
+
+
+-------------------------------------------------
+STEP 3 - COPY THE PROJECT
+-------------------------------------------------
+Copy the project folder to this exact place:
+
+       C:\soufiane-wifi
+
+(So the file docker-compose.yml is inside
+ C:\soufiane-wifi )
+
+
+-------------------------------------------------
+STEP 4 - FIRST START (needs INTERNET, slow once)
+-------------------------------------------------
+1. Open the folder C:\soufiane-wifi
+2. In the address bar type "powershell" and press Enter.
+3. Copy and run these lines one by one:
+
+       $env:WWWUSER=1000; $env:WWWGROUP=1000
+       docker compose up -d --remove-orphans
+
+   Wait until it finishes (first time can take minutes).
+
+
+-------------------------------------------------
+STEP 5 - PREPARE THE APP (one time)
+-------------------------------------------------
+In the same PowerShell window, run:
+
+       docker compose exec laravel.test php artisan key:generate
+       docker compose exec laravel.test php artisan migrate --seed
+       docker compose exec laravel.test php artisan storage:link
+
+
+-------------------------------------------------
+STEP 6 - OPEN THE APP
+-------------------------------------------------
+Open the browser and go to:
+
+       http://localhost
+
+Login:
+       Email:    test@example.com
+       Password: password
+
+IMPORTANT: change this password after first login.
+
+
+-------------------------------------------------
+STEP 7 - PUT THE BUTTONS ON THE DESKTOP
+-------------------------------------------------
+Copy these two files to the Desktop:
+       start.bat   (opens the app)
+       stop.bat    (stops the app)
+
+
+=================================================
+  DAILY USE
+=================================================
+- Double-click  start.bat  -> the app opens in the browser.
+- Double-click  stop.bat   -> the app stops.
+
+(Docker Desktop must be running. It starts alone with
+ Windows because of STEP 2.)
+
+
+=================================================
+  NOTES
+=================================================
+- First start needs internet. After that it works offline.
+- Backups: use the "إنشاء نسخة الآن" button in the app.
+- Email copy of the backup needs internet.
+- If port 80 is busy, the app opens at http://localhost:8000
+  (ask the developer to set APP_PORT=8000).
+
+=================================================

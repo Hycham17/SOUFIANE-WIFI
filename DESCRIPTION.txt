@@ -1,0 +1,85 @@
+===========================================
+  SOUFIANE WIFI - PROJECT DESCRIPTION
+===========================================
+
+1. WHAT IT IS
+-------------
+A web application to manage a WiFi subscription business.
+The admin manages clients, monthly invoices, payments, and
+subscription periods (pause / resume). The interface is in
+Arabic (right-to-left).
+
+
+2. TECHNOLOGY
+-------------
+- Backend:   Laravel (PHP) + MySQL database
+- Frontend:  React (Inertia.js) + Tailwind CSS
+- Build:     Vite
+- Dev setup: Docker (Laravel Sail)
+
+
+3. MAIN FEATURES
+----------------
+CLIENTS
+- Add, edit, delete clients (name, phone, client code).
+- Client code is numeric and auto-increments if left empty.
+- List ordered by number of unpaid months (most unpaid first).
+- Green border = active, red border = not active.
+- Trash: deleted clients can be restored or removed for good.
+- Import and export clients with Excel (includes unpaid months).
+
+INVOICES
+- Monthly invoices shown as MM/YYYY (example: 03/2026).
+- Add an invoice by choosing month and year.
+- Filter invoices by date (from / to).
+- Automatic monthly invoice generation.
+
+PAYMENTS
+- Pay one month or several months in one click.
+- Choose one merged receipt or separate receipts.
+- Printable receipts (A5 / A6) with invoice number and date.
+- Payment list shows date and time of payment.
+
+SUBSCRIPTIONS
+- Stop and resume a client's subscription.
+- Blocks deleting a client who still has unpaid months.
+
+DASHBOARD
+- Charts: money collected and people who should pay.
+- Period selector (6 / 12 / 24 months).
+- Key numbers: collected, outstanding, active clients.
+
+WHATSAPP
+- One click opens WhatsApp with a ready Arabic reminder
+  message (unpaid months + total amount).
+
+ACTIVITY LOG (سجل الحركات)
+- Records every action: client add/edit/delete, invoice,
+  payment, subscription stop/resume, backup.
+
+BACKUP
+- Create, download, and delete database backups.
+- Daily automatic backup + optional email copy.
+
+SECURITY
+- Login required for all pages.
+- Critical actions (delete, backup delete, clear log) ask
+  for a confirmation code.
+
+
+4. HOW TO RUN (DEVELOPMENT)
+---------------------------
+Inside WSL Ubuntu:
+  ./vendor/bin/sail up -d          (start)
+  ./vendor/bin/sail npm run dev     (frontend dev)
+  ./vendor/bin/sail down           (stop)
+
+
+5. HOW TO RUN (CLIENT PC - DOCKER)
+----------------------------------
+- Install Docker Desktop (start on login).
+- Double-click start.bat  -> opens the app in the browser.
+- Double-click stop.bat   -> stops the app.
+
+
+===========================================

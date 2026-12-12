@@ -11,7 +11,7 @@ return [
 
     'backup_successful_subject' => 'نسخ احتياطي جديد ناجح ل :application_name',
     'backup_successful_subject_title' => 'نجاح النسخ الاحتياطي الجديد!',
-    'backup_successful_body' => 'أخبار عظيمة، نسخة احتياطية جديدة ل :application_name تم إنشاؤها بنجاح على القرص المسمى :disk_name.',
+    'backup_successful_body' => '  نسخة احتياطية جديدة ل :application_name تم إنشاؤها بنجاح على القرص المسمى :disk_name.',
 
     'cleanup_failed_subject' => 'فشل تنظيف النسخ الاحتياطي للتطبيق :application_name .',
     'cleanup_failed_body' => 'حدث خطأ أثناء تنظيف النسخ الاحتياطية ل :application_name',
