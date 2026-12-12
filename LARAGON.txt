@@ -1,0 +1,130 @@
+=================================================
+  SOUFIANE WIFI - INSTALLATION WITH LARAGON
+  (Windows 10 / 11)
+=================================================
+
+Do STEP 1 to STEP 8 only ONE time.
+After that, use start-laragon.bat and stop-laragon.bat
+every day.
+
+
+-------------------------------------------------
+STEP 1 - INSTALL LARAGON
+-------------------------------------------------
+1. Download "Laragon Full":
+       https://laragon.org/download/
+2. Install it. Keep the default path:
+       C:\laragon
+   (Laragon already includes PHP, MySQL, Composer
+    and Node. You do NOT install them separately.)
+
+
+-------------------------------------------------
+STEP 2 - PUT THE PROJECT
+-------------------------------------------------
+Copy the project into:
+
+       C:\laragon\www\soufiane-wifi
+
+(So the folder "public" is inside
+ C:\laragon\www\soufiane-wifi )
+
+The site address will be:
+       http://soufiane-wifi.test
+
+
+-------------------------------------------------
+STEP 3 - PREPARE THE CODE (only if from GitHub)
+-------------------------------------------------
+If you copied a ready ZIP (with vendor + build),
+SKIP this step.
+
+If you cloned from GitHub, open Laragon -> Menu
+-> Terminal, then run:
+
+       cd C:\laragon\www\soufiane-wifi
+       composer install
+       npm install
+       npm run build
+
+
+
+-------------------------------------------------
+STEP 4 - CREATE THE .env FILE
+-------------------------------------------------
+1. Copy .env.example to .env
+2. Set these values:
+
+       APP_ENV=production
+       APP_DEBUG=false
+       APP_URL=http://soufiane-wifi.test
+
+       DB_CONNECTION=mysql
+       DB_HOST=127.0.0.1
+       DB_PORT=3306
+       DB_DATABASE=soufiane_wifi
+       DB_USERNAME=root
+       DB_PASSWORD=
+
+
+-------------------------------------------------
+STEP 5 - START LARAGON
+-------------------------------------------------
+Open Laragon and click the big "Start All" button.
+MySQL and Apache turn green.
+
+
+-------------------------------------------------
+STEP 6 - CREATE THE DATABASE
+-------------------------------------------------
+In Laragon, click "Database" (opens HeidiSQL),
+or use Laragon Terminal:
+
+       mysql -u root -e "CREATE DATABASE soufiane_wifi CHARACTER SET utf8mb4;"
+
+
+-------------------------------------------------
+STEP 7 - PREPARE THE APP (one time)
+-------------------------------------------------
+In Laragon Terminal:
+
+       cd C:\laragon\www\soufiane-wifi
+       php artisan key:generate
+       php artisan migrate --seed
+       php artisan storage:link
+
+
+-------------------------------------------------
+STEP 8 - OPEN THE APP
+-------------------------------------------------
+In the browser go to:
+
+       http://soufiane-wifi.test
+
+Login:
+       Email:    test@example.com
+       Password: password
+
+IMPORTANT: change this password after first login.
+
+Then copy start-laragon.bat and stop-laragon.bat
+to the Desktop.
+
+
+=================================================
+  DAILY USE
+=================================================
+- Double-click  start-laragon.bat  -> app opens in browser.
+- Double-click  stop-laragon.bat   -> app stops.
+
+
+=================================================
+  NOTES
+=================================================
+- Laragon is light and starts fast. No internet needed
+  to run (only for first install / backup email).
+- Backups: use the "انشاء نسخة الان" button in the app.
+- If http://soufiane-wifi.test does not open, open Laragon
+  -> Menu -> click "Reload".
+
+=================================================
