@@ -16,10 +16,10 @@ class GenerateMonthlyInvoices extends Command
      */
     public function handle()
     {
-      Invoice::create([
-        'date'=>now(),
-      ]);
-          $this->info('Invoice created successfully');
+        Invoice::create([
+            'date' => now(),
+        ]);
+        $this->info('Invoice created successfully');
 
     }
 }

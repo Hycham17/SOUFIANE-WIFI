@@ -17,6 +17,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Confirmation Code
+    |--------------------------------------------------------------------------
+    |
+    | Code required to confirm critical actions (payment, cancelling a
+    | subscription, suspending, deleting, ...). Validated on the backend.
+    |
+    */
+
+    'confirmation_code' => env('CONFIRMATION_CODE'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
     |

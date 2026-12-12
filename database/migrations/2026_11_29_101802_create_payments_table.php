@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('client_id')->constrained('clients')->cascadeOnDelete();
             $table->foreignId('invoice_id')->constrained('invoices')->cascadeOnDelete();
-            $table->unique(['invoice_id','client_id']);
+            $table->unique(['invoice_id', 'client_id']);
             $table->timestamps();
         });
     }

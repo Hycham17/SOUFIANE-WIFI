@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('phone');
-            $table->string('code')->unique();
+            $table->unsignedInteger('code')->unique();
             $table->timestamps();
         });
     }

@@ -1,20 +1,14 @@
 import React from "react";
 import { Link } from "@inertiajs/react";
 import AppLayout from "../../Layouts/AppLayout";
+import Pagination from "../../Components/Pagination";
 
 const pad = (n) => String(n).padStart(2, "0");
 
-// 2027-01-28 -> 28/01/2027 (read the text directly to avoid timezone shifts)
-const formatDate = (value) => {
-    if (!value) return "—";
-
-    const match = String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (match) return `${match[3]}/${match[2]}/${match[1]}`;
-
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return String(value);
-
-    return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()}`;
+// 2027-01-28 -> 01/2027 (invoices are monthly, show month/year only)
+const monthLabel = (value) => {
+    const m = String(value).match(/^(\d{4})-(\d{2})/);
+    return m ? `${m[2]}/${m[1]}` : String(value ?? "—");
 };
 
 // 28/01/2027 14:05 in the user's local time
@@ -32,7 +26,11 @@ const Ltr = ({ children }) => (
     </span>
 );
 
-const Index = ({ payments = [] }) => {
+const Index = ({ payments }) => {
+    const rows = payments?.data ?? [];
+    const total = payments?.total ?? rows.length;
+    const from = payments?.from ?? 1;
+
     return (
         <div
             dir="rtl"
@@ -43,7 +41,7 @@ const Index = ({ payments = [] }) => {
                     سجل المدفوعات
                 </h2>
                 <p className="text-sm text-slate-500">
-                    عدد المدفوعات: {payments.length}
+                    عدد المدفوعات: {total}
                 </p>
             </div>
 
@@ -73,13 +71,13 @@ const Index = ({ payments = [] }) => {
                     </thead>
 
                     <tbody className="divide-y divide-slate-100">
-                        {payments.map((payment, index) => (
+                        {rows.map((payment, index) => (
                             <tr
                                 key={payment.id}
                                 className="transition-colors hover:bg-slate-50"
                             >
                                 <td className="px-6 py-4 text-slate-400">
-                                    {index + 1}
+                                    {from + index}
                                 </td>
 
                                 <td className="px-6 py-4">
@@ -123,7 +121,7 @@ const Index = ({ payments = [] }) => {
 
                                 <td className="px-6 py-4 text-slate-700">
                                     <Ltr>
-                                        {formatDate(payment.invoice?.date)}
+                                        {monthLabel(payment.invoice?.date)}
                                     </Ltr>
                                 </td>
 
@@ -135,7 +133,7 @@ const Index = ({ payments = [] }) => {
                             </tr>
                         ))}
 
-                        {payments.length === 0 && (
+                        {rows.length === 0 && (
                             <tr>
                                 <td
                                     colSpan={6}
@@ -154,6 +152,8 @@ const Index = ({ payments = [] }) => {
                     </tbody>
                 </table>
             </div>
+
+            <Pagination links={payments?.links} />
         </div>
     );
 };

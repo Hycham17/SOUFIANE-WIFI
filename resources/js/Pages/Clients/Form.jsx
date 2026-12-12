@@ -2,6 +2,14 @@ import React, { useRef } from 'react'
 import { Head, Link, useForm, usePage } from '@inertiajs/react'
 import AppLayout from '../../Layouts/AppLayout'
 
+// Today as YYYY-MM-DD (local, no timezone shift)
+const todayISO = () => {
+    const d = new Date()
+    const mm = String(d.getMonth() + 1).padStart(2, '0')
+    const dd = String(d.getDate()).padStart(2, '0')
+    return `${d.getFullYear()}-${mm}-${dd}`
+}
+
 const inputClass = (hasError) =>
     `h-12 w-full rounded-xl border bg-white px-4 text-sm outline-none transition focus:ring-2
      disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500
@@ -35,6 +43,7 @@ export default function CreateClient() {
         name: client?.name ?? '',
         phone: client?.phone ?? '',
         code: client?.code ?? '',
+        started_at: todayISO(),
     })
 
     // Separate form for the Excel import, so the two never share data or errors
@@ -102,7 +111,7 @@ export default function CreateClient() {
                             type="text"
                             value={form.data.name}
                             onChange={(e) => form.setData('name', e.target.value)}
-                            placeholder="مثال:soufiane iraoui"
+                            placeholder=""
                             required
                             aria-invalid={form.errors.name ? 'true' : undefined}
                             aria-describedby={form.errors.name ? 'name-error' : undefined}
@@ -127,29 +136,50 @@ export default function CreateClient() {
 
                     <Field
                         id="code"
-                        label="كود المشترك"
-                        required
+                        label="رقم الدفع"
+                        required={isEditing}
                         error={form.errors.code}
                         hint={
                             isEditing
-                                ? 'لا يمكن تغيير الكود بعد إنشاء المشترك.'
-                                : 'كود فريد يُستخدم للتعرف على المشترك داخل النظام.'
+                                ? 'رقم فقط. يجب أن يكون فريدًا.'
+                                : 'اتركه فارغًا ليُنشأ تلقائيًا (رقم تسلسلي).'
                         }
                     >
                         <input
                             id="code"
-                            type="text"
+                            type="number"
+                            min="1"
                             dir="ltr"
-                            disabled={isEditing}
                             value={form.data.code}
                             onChange={(e) => form.setData('code', e.target.value)}
-                            placeholder="SW-001"
-                            required
+                            placeholder={isEditing ? '' : 'تلقائي'}
                             aria-invalid={form.errors.code ? 'true' : undefined}
                             aria-describedby={form.errors.code ? 'code-error' : undefined}
                             className={`${inputClass(form.errors.code)} text-right`}
                         />
                     </Field>
+
+                    {!isEditing && (
+                        <Field
+                            id="started_at"
+                            label="تاريخ بداية الاشتراك"
+                            required
+                            error={form.errors.started_at}
+                            hint="الشهر الذي يبدأ منه المشترك في الدفع ."
+                        >
+                            <input
+                                id="started_at"
+                                type="date"
+                                dir="ltr"
+                                value={form.data.started_at}
+                                onChange={(e) => form.setData('started_at', e.target.value)}
+                                required
+                                aria-invalid={form.errors.started_at ? 'true' : undefined}
+                                aria-describedby={form.errors.started_at ? 'started_at-error' : undefined}
+                                className={`${inputClass(form.errors.started_at)} text-right`}
+                            />
+                        </Field>
+                    )}
                 </div>
 
                 <div className="flex flex-col-reverse items-stretch gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">

@@ -9,5 +9,4 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('app:generate-monthly-invoices')
-->monthlyOn(1,'00:00');
-  
+    ->monthlyOn(1, '00:00');

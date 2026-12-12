@@ -6,11 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Invoice extends Model
 {
-   protected $fillable=[
-    'date'
-   ];
+    protected $fillable = [
+        'date',
+    ];
 
-   public function Payments(){
-    return $this->hasMany(Payment::class);
-   }
+    public function Payments()
+    {
+        return $this->hasMany(Payment::class);
+    }
 }

@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Head, useForm } from '@inertiajs/react'
+import { Head, Link, useForm } from '@inertiajs/react'
 import AuthLayout from '../../Layouts/AuthLayout'
 
 const inputClass = (hasError) =>
@@ -141,18 +141,26 @@ const Login = () => {
                             )}
                         </div>
 
-                        {/* Remember me */}
-                        <label className="flex cursor-pointer select-none items-center gap-2">
-                            <input
-                                name="remember"
-                                type="checkbox"
-                                checked={data.remember}
-                                onChange={(e) => setData('remember', e.target.checked)}
-                                className="h-4 w-4 cursor-pointer rounded border-slate-300 accent-indigo-600"
-                            />
-                            <span className="text-sm text-slate-600">تذكرني</span>
-                        </label>
+                        {/* Remember me + forgot password */}
+                        <div className="flex items-center justify-between">
+                            <label className="flex cursor-pointer select-none items-center gap-2">
+                                <input
+                                    name="remember"
+                                    type="checkbox"
+                                    checked={data.remember}
+                                    onChange={(e) => setData('remember', e.target.checked)}
+                                    className="h-4 w-4 cursor-pointer rounded border-slate-300 accent-indigo-600"
+                                />
+                                <span className="text-sm text-slate-600">تذكرني</span>
+                            </label>
 
+                            <Link
+                                href="/forget-password"
+                                className="text-sm font-medium text-indigo-600 transition hover:text-indigo-700 hover:underline"
+                            >
+                                نسيت كلمة المرور؟
+                            </Link>
+                        </div>
                         {/* Submit */}
                         <button
                             type="submit"
